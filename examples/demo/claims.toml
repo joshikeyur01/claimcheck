@@ -1,0 +1,31 @@
+docs = ["README.md"]
+artifacts = ["outputs/*"]
+
+[[claim]]
+id = "headline-rmse"
+doc = "README.md"
+pattern = "RMSE of {value}"
+source = "outputs/metrics.json:test.rmse"
+
+[[claim]]
+id = "best-model"
+doc = "README.md"
+pattern = "best model is {value}\\."
+source = "outputs/metrics.json:best_model"
+text = true
+
+[[claim]]
+id = "p99-worst"
+doc = "README.md"
+pattern = "p99 latency across seeds was {value} ms"
+source = "outputs/runs.csv:[*].p99_ms|max"
+
+[[table]]
+id = "model-table"
+doc = "README.md"
+anchor = "params"
+rows = "outputs/models.json:models"
+key = "name"
+[table.columns]
+RMSE = "rmse"
+params = "params"

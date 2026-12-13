@@ -1,0 +1,35 @@
+name: claimcheck
+description: Fail the build when a number in your docs no longer matches the artifact it came from.
+author: Keyur Joshi
+branding:
+  icon: check-square
+  color: orange
+
+inputs:
+  root:
+    description: Repository root to check, relative to the workspace.
+    default: "."
+  args:
+    description: Extra command-line arguments, for example "--strict --require-artifacts".
+    default: "--strict"
+  python-version:
+    description: Python used to run claimcheck (3.11 or newer).
+    default: "3.12"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install claimcheck from this action's checkout
+      shell: bash
+      run: python -m pip install --quiet "$ACTION_PATH"
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+    - name: Check documented numbers against artifacts
+      shell: bash
+      run: claimcheck --root "$ROOT" --format github $ARGS
+      env:
+        ROOT: ${{ inputs.root }}
+        ARGS: ${{ inputs.args }}

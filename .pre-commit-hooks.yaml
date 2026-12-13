@@ -1,0 +1,7 @@
+- id: claimcheck
+  name: claimcheck
+  description: Fail when a number in your docs no longer matches the artifact it came from.
+  entry: claimcheck
+  language: python
+  pass_filenames: false
+  files: \.(md|json|csv|toml|ya?ml)$

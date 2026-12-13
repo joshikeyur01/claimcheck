@@ -1,0 +1,6 @@
+{
+  "dataset": "illustrative values, not a real benchmark",
+  "test": {"rmse": 17.3712, "phm": 612.4, "late_fraction": 0.625},
+  "n_engines": 100,
+  "best_model": "GRU"
+}

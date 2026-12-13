@@ -1,0 +1,50 @@
+# Guards the headline numbers and the published-results table in twin-turbofan's README.
+# That repository's own validator covers the rest, so coverage is limited to these files.
+
+docs = []
+artifacts = ["outputs/metrics.json", "outputs/published_comparison.json", "outputs/comparison.json"]
+
+[excused]
+"outputs/comparison.json" = "per-seed rows; the README quotes the seed-averaged numbers in published_comparison.json"
+
+[[claim]]
+id = "baseline-rmse"
+doc = "README.md"
+pattern = "baseline improved to \\*\\*{value}"
+source = "outputs/metrics.json:rmse"
+
+[[claim]]
+id = "baseline-phm"
+doc = "README.md"
+pattern = "improved to \\*\\*[\\d.]+ / {value}\\*\\*"
+source = "outputs/metrics.json:phm_score"
+
+[[claim]]
+id = "replay-rmse"
+doc = "README.md"
+pattern = "\\(RMSE {value}, alert"
+source = "outputs/metrics.json:rmse"
+
+[[claim]]
+id = "test-engines"
+doc = "README.md"
+pattern = "over the same {value} test engines"
+source = "outputs/published_comparison.json:n_test_engines"
+
+[[table]]
+id = "published-fd001"
+doc = "README.md"
+anchor = "PHM/engine"
+rows = "outputs/published_comparison.json:deltas"
+key = "label"
+key_column = 0
+[table.aliases]
+"Deep CNN (Babu et al.)" = "Deep CNN, Babu et al."
+"MODBNE (deep belief net ensemble)" = "MODBNE"
+"Deep LSTM (Zheng et al.)" = "Deep LSTM, Zheng et al."
+"DCNN, time-window input (Li et al.)" = "DCNN, Li et al."
+"DAG network (CNN + LSTM)" = "DAG network"
+"AGCNN (feature attention)" = "AGCNN"
+[table.columns]
+"RMSE" = "pub_rmse"
+"PHM/engine" = "pub_phm_per_engine"

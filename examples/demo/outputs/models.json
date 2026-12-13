@@ -1,0 +1,5 @@
+{"models": [
+  {"name": "GRU",    "rmse": 15.494, "params": 41217},
+  {"name": "LSTM",   "rmse": 16.102, "params": 54913},
+  {"name": "Forest", "rmse": 17.353, "params": 0}
+]}
